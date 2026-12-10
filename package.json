@@ -1,0 +1,11 @@
+{
+  "name": "foret-compiegne-poteaux",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Inventaire cartographique des poteaux de la forêt de Compiègne",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "validate": "node scripts/validate.mjs"
+  }
+}

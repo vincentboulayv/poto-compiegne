@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Liste des poteaux de la forêt de Compiègne",
+  "description": "Schéma de data/poteaux.json. Sert de documentation et d'aide à la saisie dans un éditeur (voir README). Les règles complètes (types connus, doublons, coordonnées) sont vérifiées par scripts/validate.mjs.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "type"],
+    "additionalProperties": true,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]+$",
+        "description": "Identifiant unique, sans espace ni accent (ex. \"carrefour-du-puits-du-roi\"). Utilisé dans l'adresse de la fiche."
+      },
+      "nom": {
+        "type": "string",
+        "description": "Nom d'affichage. Si absent, l'identifiant est affiché."
+      },
+      "type": {
+        "type": "string",
+        "description": "Clé d'un type défini dans js/config.js (carrefour, indicateur, balisage, limite, autre…)."
+      },
+      "latitude": {
+        "type": "number",
+        "description": "Degrés décimaux WGS84 (ex. 49.3512). À renseigner avec longitude pour apparaître sur la carte."
+      },
+      "longitude": {
+        "type": "number",
+        "description": "Degrés décimaux WGS84 (ex. 2.9034)."
+      },
+      "secteur": {
+        "type": "string",
+        "description": "Zone de la forêt, parcelle ou lieu-dit."
+      },
+      "description": {
+        "type": "string",
+        "description": "Texte libre : inscription, aspect, repère pour le retrouver."
+      },
+      "etat": {
+        "type": "string",
+        "description": "État constaté (bon, abîmé, à vérifier, disparu)."
+      },
+      "date_releve": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+        "description": "Date du relevé, format AAAA-MM-JJ."
+      },
+      "photo": {
+        "type": "string",
+        "description": "Chemin relatif (data/photos/mon-poteau.jpg) ou adresse https."
+      },
+      "photo_alt": {
+        "type": "string",
+        "description": "Texte alternatif de la photo (accessibilité)."
+      },
+      "source": {
+        "type": "string",
+        "description": "Origine de l'information : relevé personnel, adresse web, ouvrage…"
+      }
+    }
+  }
+}

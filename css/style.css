@@ -1,0 +1,173 @@
+:root {
+  --vert: #2f5d3a;
+  --vert-fonce: #1f3f27;
+  --creme: #f6f3ea;
+  --texte: #1d2a20;
+  --gris: #6b7568;
+  --bord: #d9d6c8;
+  --accent: #b5651d;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texte);
+  background: var(--creme);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- En-tête ---------- */
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .75rem 1rem;
+  background: var(--vert);
+  color: #fff;
+}
+.topbar h1 { margin: 0; font-size: 1.15rem; }
+.count { margin: 0; font-size: .9rem; opacity: .9; }
+
+/* ---------- Mise en page ---------- */
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  min-height: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff;
+  border-right: 1px solid var(--bord);
+}
+
+.filters {
+  display: flex;
+  gap: .5rem;
+  padding: .75rem;
+  border-bottom: 1px solid var(--bord);
+}
+.filters input,
+.filters select {
+  font: inherit;
+  padding: .45rem .6rem;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+  min-width: 0;
+}
+.filters input { flex: 1; }
+
+/* ---------- Liste ---------- */
+.list {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+.item {
+  display: block;
+  width: 100%;
+  padding: .65rem .9rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--bord);
+  cursor: pointer;
+}
+.item:hover { background: var(--creme); }
+.item:focus-visible { outline: 2px solid var(--vert); outline-offset: -2px; }
+.item.is-active { background: #e5efe6; box-shadow: inset 4px 0 0 var(--vert); }
+.item-title { display: block; font-weight: 600; }
+.item-meta { display: block; font-size: .85rem; color: var(--gris); }
+
+.empty {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  color: var(--gris);
+  line-height: 1.5;
+}
+.empty.error { color: #9b1c1c; }
+
+/* ---------- Carte + fiche ---------- */
+.stage { position: relative; min-height: 0; }
+.map { position: absolute; inset: 0; }
+
+.detail {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+  width: min(360px, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: 1rem 1.1rem 1.1rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+}
+.detail h2 { margin: 0 2rem .5rem 0; font-size: 1.15rem; color: var(--vert-fonce); }
+.detail .close {
+  position: absolute;
+  top: .5rem; right: .6rem;
+  width: 2rem; height: 2rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--gris);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.detail .close:hover { background: var(--creme); }
+.detail .photo { display: block; width: 100%; margin: .5rem 0; border-radius: 6px; }
+.detail .description { margin: .5rem 0 1rem; line-height: 1.5; }
+.detail dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem .9rem; margin: 0 0 1rem; }
+.detail dt { color: var(--gris); font-size: .9rem; }
+.detail dd { margin: 0; overflow-wrap: anywhere; }
+.detail .links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.detail .links a,
+.detail dd a { color: var(--accent); }
+.detail .links a {
+  padding: .35rem .7rem;
+  font-size: .9rem;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+}
+.detail .links a:hover { background: var(--accent); color: #fff; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 55%) minmax(0, 45%);
+  }
+  .stage { order: -1; }
+  .sidebar { border-right: 0; border-top: 1px solid var(--bord); }
+  .detail {
+    top: auto; bottom: 0; right: 0; left: 0;
+    width: auto;
+    max-height: 70%;
+    border-radius: 14px 14px 0 0;
+  }
+}
