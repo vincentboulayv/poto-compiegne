@@ -1,0 +1,28 @@
+# Dépendances (si des paquets sont ajoutés un jour)
+node_modules/
+
+# Journaux
+*.log
+npm-debug.log*
+
+# Secrets et configuration locale
+.env
+.env.*
+.claude/settings.local.json
+
+# Fichiers créés par le système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.idea/
+.vscode/
+*.swp
+*~
+
+# Fichiers temporaires et sauvegardes
+tmp/
+*.tmp
+*.bak
+*.orig
