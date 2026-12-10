@@ -1,15 +1,18 @@
-// Carte Leaflet : affichage des marqueurs et déplacement de la vue.
-// Leaflet est chargé par index.html (variable globale `L`).
+// Cartes Leaflet. Leaflet est chargé par les pages carte.html et poteau.html (variable globale `L`).
 
-import { hasCoords } from './data.js';
+import { hasCoords } from '../data.js';
 
-export function createMap(elementId, config) {
-  const map = L.map(elementId).setView(config.centre, config.zoom);
-
+function addTiles(map, config) {
   L.tileLayer(config.tiles.url, {
     attribution: config.tiles.attribution,
     maxZoom: 19,
   }).addTo(map);
+}
+
+// Grande carte de la page « Carte » : tous les poteaux.
+export function createMap(elementId, config) {
+  const map = L.map(elementId).setView(config.centre, config.zoom);
+  addTiles(map, config);
 
   const layer = L.layerGroup().addTo(map);
   const markers = new Map(); // id → marqueur
@@ -41,4 +44,14 @@ export function createMap(elementId, config) {
       map.fitBounds(L.featureGroup([...markers.values()]).getBounds().pad(0.1));
     },
   };
+}
+
+// Petite carte de la page d'un poteau : un seul marqueur.
+export function createLocationMap(elementId, config, poteau) {
+  const point = [poteau.latitude, poteau.longitude];
+  // Pas de zoom à la molette : sur une page qui défile, il gênerait la lecture.
+  const map = L.map(elementId, { scrollWheelZoom: false }).setView(point, 16);
+  addTiles(map, config);
+  L.marker(point, { title: poteau.nom || poteau.id }).addTo(map);
+  return map;
 }

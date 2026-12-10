@@ -25,6 +25,7 @@ if (!Array.isArray(data)) {
   process.exit(1);
 }
 
+const isWebUrl = (value) => /^https?:\/\//i.test(value);
 const seen = new Set();
 const { sud, nord, ouest, est } = CONFIG.limites;
 
@@ -38,7 +39,7 @@ for (const [index, p] of data.entries()) {
     continue;
   }
 
-  // Identifiant
+  // Identifiant (sert d'adresse à la page du poteau : poteau.html?id=…)
   if (typeof p.id !== 'string' || !/^[A-Za-z0-9_-]+$/.test(p.id)) {
     error('« id » obligatoire : lettres, chiffres, tirets, sans espace ni accent.');
   } else if (seen.has(p.id)) {
@@ -47,11 +48,9 @@ for (const [index, p] of data.entries()) {
     seen.add(p.id);
   }
 
-  // Type
-  if (!p.type) error('« type » obligatoire.');
-  else if (!(p.type in CONFIG.types)) {
-    error(`type inconnu « ${p.type} » (types connus : ${Object.keys(CONFIG.types).join(', ')}).`);
-  }
+  // Champs des anciennes versions du site
+  if ('type' in p) warn('« type » n\'est plus utilisé (il n\'y a plus qu\'un seul type de poteau) : à supprimer.');
+  if ('photo' in p || 'photo_alt' in p) warn('« photo » / « photo_alt » sont remplacés par la liste « images » : à convertir.');
 
   // Coordonnées
   const hasLat = p.latitude !== undefined;
@@ -73,11 +72,27 @@ for (const [index, p] of data.entries()) {
   if (p.date_releve && !/^\d{4}-\d{2}-\d{2}$/.test(p.date_releve)) {
     error('« date_releve » doit être au format AAAA-MM-JJ.');
   }
-  if (p.photo && !/^https?:\/\//i.test(p.photo)) {
-    try {
-      await access(path.join(root, p.photo));
-    } catch {
-      warn(`photo introuvable : ${p.photo}`);
+
+  // Images : liste d'objets { src, alt, legende }
+  if (p.images !== undefined) {
+    if (!Array.isArray(p.images)) {
+      error('« images » doit être une liste : [ { "src": "…", "alt": "…" } ].');
+    } else {
+      for (const [i, image] of p.images.entries()) {
+        const where = `images[${i}]`;
+        if (image === null || typeof image !== 'object' || typeof image.src !== 'string' || !image.src) {
+          error(`${where} : « src » obligatoire (chemin ou adresse https de l'image).`);
+          continue;
+        }
+        if (!image.alt) warn(`${where} : « alt » manquant (description de l'image, utile à l'accessibilité).`);
+        if (!isWebUrl(image.src)) {
+          try {
+            await access(path.join(root, image.src));
+          } catch {
+            warn(`${where} : image introuvable : ${image.src}`);
+          }
+        }
+      }
     }
   }
 }

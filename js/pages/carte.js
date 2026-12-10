@@ -1,26 +1,27 @@
-// Point d'entrée : charge les données et fait travailler ensemble carte, liste et fiche.
-// L'état de l'application tient dans l'objet `state` ci-dessous.
+// Page « Carte » (carte.html) : recherche, liste, carte et aperçu d'un poteau.
+// L'état de la page tient dans l'objet `state` ci-dessous.
 
-import { CONFIG } from './config.js';
-import { loadPoteaux, filterPoteaux } from './data.js';
-import { createMap } from './map.js';
-import { fillTypeFilter, renderList } from './list.js';
-import { renderDetail, hideDetail } from './detail.js';
+import { CONFIG } from '../config.js';
+import { loadPoteaux, filterPoteaux } from '../data.js';
+import { renderLayout } from '../components/layout.js';
+import { createMap } from '../components/map.js';
+import { renderList } from '../components/list.js';
+import { renderApercu, hideApercu } from '../components/apercu.js';
+
+renderLayout({ page: 'carte' });
 
 const els = {
   count: document.getElementById('count'),
   search: document.getElementById('search'),
-  type: document.getElementById('filter-type'),
   list: document.getElementById('list'),
   empty: document.getElementById('empty'),
-  detail: document.getElementById('detail'),
+  apercu: document.getElementById('apercu'),
 };
 
 const state = {
   all: [],          // tous les poteaux du fichier JSON
   query: '',        // texte de recherche
-  type: '',         // filtre de type ('' = tous)
-  selectedId: null, // poteau dont la fiche est ouverte
+  selectedId: null, // poteau dont l'aperçu est ouvert
 };
 
 let carte;
@@ -28,7 +29,7 @@ let carte;
 // ---------- Rendu ----------
 
 function visiblePoteaux() {
-  return filterPoteaux(state.all, { query: state.query, type: state.type });
+  return filterPoteaux(state.all, { query: state.query });
 }
 
 function refresh() {
@@ -60,7 +61,7 @@ function showMessage(text, isError = false) {
   els.empty.hidden = false;
 }
 
-// ---------- Sélection (la fiche ouverte se retrouve dans l'adresse : #/poteau/<id>) ----------
+// ---------- Sélection (l'aperçu ouvert se retrouve dans l'adresse : #/poteau/<id>) ----------
 
 function select(id, { push = true } = {}) {
   const poteau = state.all.find((p) => p.id === id);
@@ -71,14 +72,14 @@ function select(id, { push = true } = {}) {
   const hash = `#/poteau/${encodeURIComponent(id)}`;
   if (push && location.hash !== hash) history.pushState(null, '', hash);
 
-  renderDetail(els.detail, poteau, { onClose: () => clearSelection() });
+  renderApercu(els.apercu, poteau, { onClose: () => clearSelection() });
   renderList(els.list, visiblePoteaux(), state.selectedId, select);
   carte.focus(id);
 }
 
 function clearSelection({ push = true } = {}) {
   state.selectedId = null;
-  hideDetail(els.detail);
+  hideApercu(els.apercu);
   renderList(els.list, visiblePoteaux(), null, select);
 
   if (push && location.hash) history.pushState(null, '', location.pathname + location.search);
@@ -97,17 +98,12 @@ function bindEvents() {
     state.query = els.search.value;
     refresh();
   });
-  els.type.addEventListener('change', () => {
-    state.type = els.type.value;
-    refresh();
-  });
   window.addEventListener('popstate', selectFromHash);
 }
 
 async function init() {
-  document.title = CONFIG.titre;
+  document.title = `Carte – ${CONFIG.titre}`;
   carte = createMap('map', CONFIG);
-  fillTypeFilter(els.type, CONFIG.types);
 
   try {
     state.all = await loadPoteaux(CONFIG.dataUrl);

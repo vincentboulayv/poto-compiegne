@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte – Poteaux de la forêt de Compiègne</title>
+  <meta name="description" content="Carte des poteaux de la forêt de Compiègne.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app">
+  <header id="site-header"></header>
+
+  <main class="layout">
+    <h1 class="sr-only">Carte des poteaux</h1>
+
+    <!-- Colonne de gauche : recherche et liste -->
+    <aside class="sidebar" aria-label="Liste des poteaux">
+      <form class="filters" role="search" onsubmit="return false">
+        <label class="sr-only" for="search">Rechercher un poteau</label>
+        <input type="search" id="search" placeholder="Rechercher (nom, secteur…)" autocomplete="off">
+      </form>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="empty" hidden></p>
+    </aside>
+
+    <!-- Zone de droite : carte + aperçu en surimpression -->
+    <div class="stage">
+      <section id="map" class="map" aria-label="Carte des poteaux"></section>
+      <aside id="apercu" class="apercu" hidden aria-label="Aperçu du poteau"></aside>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="js/pages/carte.js"></script>
+</body>
+</html>
