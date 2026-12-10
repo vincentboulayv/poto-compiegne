@@ -26,9 +26,11 @@ foret-compiegne-poteaux/
 │   ├── schema.json       Description des champs (documentation + aide à la saisie)
 │   └── photos/           Photos des poteaux
 ├── scripts/
+│   ├── serve.mjs         Serveur local sans dépendance (npm start), Node seul
 │   └── validate.mjs      Vérifie poteaux.json (doublons, champs, coordonnées…)
 ├── docs/
 │   └── ARCHITECTURE.md   Ce document
+├── .gitignore            Fichiers à ne pas versionner (système, éditeur, secrets…)
 ├── package.json          Raccourcis : npm start, npm run validate
 └── README.md             Prise en main
 ```

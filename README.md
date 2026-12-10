@@ -8,13 +8,17 @@ Le projet est **prêt à recevoir les données** : `data/poteaux.json` est vide 
 ## Lancer le site
 
 Le site charge un fichier JSON : il faut le servir en HTTP (un double-clic sur `index.html` ne suffit pas).
+Seul [Node.js](https://nodejs.org) (version 18 ou plus, npm inclus) est nécessaire.
 
 ```bash
-npm start            # ou : python3 -m http.server 8080
+npm start
 # puis ouvrir http://localhost:8080
 ```
 
-Aucune installation de dépendances : Leaflet (la carte) est chargé depuis un CDN et le fond de carte vient d'OpenStreetMap.
+Pour changer de port : `node scripts/serve.mjs 3000`. Arrêt du serveur : `Ctrl+C`.
+
+Aucune installation de dépendances (pas de `npm install`) : le petit serveur est dans `scripts/serve.mjs`,
+Leaflet (la carte) est chargé depuis un CDN et le fond de carte vient d'OpenStreetMap.
 
 ## Ajouter des poteaux
 
