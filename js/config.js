@@ -21,16 +21,14 @@ export const CONFIG = {
       '&copy; contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   },
 
-  // Types de poteaux : clé stockée dans poteaux.json → libellé affiché.
-  // À adapter librement ; la validation et le filtre s'appuient sur cette liste.
-  types: {
-    carrefour: 'Poteau de carrefour',
-    indicateur: 'Poteau indicateur',
-    balisage: 'Poteau de balisage',
-    limite: 'Poteau de limite / borne',
-    autre: 'Autre',
-  },
-
   // États suggérés (champ facultatif « etat »). Une valeur inconnue donne un avertissement.
   etats: ['bon', 'abîmé', 'à vérifier', 'disparu'],
+
+  // Page d'accueil : carrousel de poteaux tirés au hasard.
+  accueil: {
+    carrousel: {
+      nombre: 6, // nombre de poteaux affichés
+      defilementMs: 6000, // défilement automatique ; 0 pour le désactiver
+    },
+  },
 };

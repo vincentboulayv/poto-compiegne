@@ -4,39 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Poteaux de la forêt de Compiègne</title>
-  <meta name="description" content="Inventaire cartographique des poteaux de la forêt de Compiègne.">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <meta name="description" content="Inventaire des poteaux de la forêt de Compiègne : carte, photos et informations pour chaque poteau.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="topbar">
-    <h1>Poteaux de la forêt de Compiègne</h1>
-    <p class="count" id="count" aria-live="polite"></p>
-  </header>
+  <header id="site-header"></header>
 
-  <main class="layout">
-    <!-- Colonne de gauche : recherche, filtre, liste -->
-    <aside class="sidebar" aria-label="Liste des poteaux">
-      <form class="filters" role="search" onsubmit="return false">
-        <label class="sr-only" for="search">Rechercher un poteau</label>
-        <input type="search" id="search" placeholder="Rechercher (nom, secteur…)" autocomplete="off">
-        <label class="sr-only" for="filter-type">Filtrer par type</label>
-        <select id="filter-type">
-          <option value="">Tous les types</option>
-        </select>
-      </form>
-      <ul id="list" class="list"></ul>
-      <p id="empty" class="empty" hidden></p>
-    </aside>
+  <main>
+    <!-- Présentation du projet : texte à adapter librement -->
+    <section class="hero">
+      <div class="container">
+        <h1>Les poteaux de la forêt de Compiègne</h1>
+        <p class="lead">
+          Un inventaire des poteaux de la forêt de Compiègne : où ils se trouvent, à quoi ils
+          ressemblent et comment les reconnaître.
+        </p>
+        <p class="hero-actions">
+          <a class="btn btn-primary" href="carte.html">Voir la carte</a>
+          <span class="hero-count" id="poteaux-count"></span>
+        </p>
+      </div>
+    </section>
 
-    <!-- Zone de droite : carte + fiche détail en surimpression -->
-    <div class="stage">
-      <section id="map" class="map" aria-label="Carte des poteaux"></section>
-      <aside id="detail" class="detail" hidden aria-label="Fiche du poteau"></aside>
-    </div>
+    <section class="section" aria-labelledby="titre-projet">
+      <div class="container">
+        <h2 id="titre-projet">Le projet</h2>
+        <p class="intro">
+          Ce site recense les poteaux de la forêt de Compiègne et les rend faciles à retrouver.
+          L'inventaire se complète au fil des relevés.
+        </p>
+        <ul class="features">
+          <li>
+            <h3>Une carte</h3>
+            <p>Tous les poteaux sont placés sur une carte, avec une recherche pour retrouver rapidement l'un d'eux.</p>
+          </li>
+          <li>
+            <h3>Une page par poteau</h3>
+            <p>Chaque poteau a sa page : informations, secteur, état et emplacement exact.</p>
+          </li>
+          <li>
+            <h3>Des photos</h3>
+            <p>Des images aident à identifier chaque poteau sur le terrain.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="titre-carrousel">
+      <div class="container">
+        <h2 id="titre-carrousel">Quelques poteaux au hasard</h2>
+        <p id="carousel-message" class="muted">Chargement des poteaux…</p>
+        <div id="carousel" class="carousel"></div>
+        <p class="carousel-actions">
+          <button type="button" class="btn btn-secondary" id="shuffle" hidden>Voir d'autres poteaux</button>
+          <a class="btn btn-primary" href="carte.html">Tous les poteaux sur la carte</a>
+        </p>
+      </div>
+    </section>
   </main>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script type="module" src="js/app.js"></script>
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="js/pages/accueil.js"></script>
 </body>
 </html>

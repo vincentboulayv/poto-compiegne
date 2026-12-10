@@ -1,25 +1,21 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Liste des poteaux de la forêt de Compiègne",
-  "description": "Schéma de data/poteaux.json. Sert de documentation et d'aide à la saisie dans un éditeur (voir README). Les règles complètes (types connus, doublons, coordonnées) sont vérifiées par scripts/validate.mjs.",
+  "description": "Schéma de data/poteaux.json. Sert de documentation et d'aide à la saisie dans un éditeur (voir README). Les règles complètes (doublons, coordonnées, images) sont vérifiées par scripts/validate.mjs.",
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["id", "type"],
+    "required": ["id"],
     "additionalProperties": true,
     "properties": {
       "id": {
         "type": "string",
         "pattern": "^[A-Za-z0-9_-]+$",
-        "description": "Identifiant unique, sans espace ni accent (ex. \"carrefour-du-puits-du-roi\"). Utilisé dans l'adresse de la fiche."
+        "description": "Identifiant unique, sans espace ni accent (ex. \"carrefour-du-puits-du-roi\"). Utilisé dans l'adresse de la page du poteau (poteau.html?id=…)."
       },
       "nom": {
         "type": "string",
         "description": "Nom d'affichage. Si absent, l'identifiant est affiché."
-      },
-      "type": {
-        "type": "string",
-        "description": "Clé d'un type défini dans js/config.js (carrefour, indicateur, balisage, limite, autre…)."
       },
       "latitude": {
         "type": "number",
@@ -46,13 +42,27 @@
         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
         "description": "Date du relevé, format AAAA-MM-JJ."
       },
-      "photo": {
-        "type": "string",
-        "description": "Chemin relatif (data/photos/mon-poteau.jpg) ou adresse https."
-      },
-      "photo_alt": {
-        "type": "string",
-        "description": "Texte alternatif de la photo (accessibilité)."
+      "images": {
+        "type": "array",
+        "description": "Photos pour identifier le poteau. La première sert de vignette sur l'accueil et sur la carte.",
+        "items": {
+          "type": "object",
+          "required": ["src"],
+          "properties": {
+            "src": {
+              "type": "string",
+              "description": "Chemin relatif (data/photos/mon-poteau-1.jpg) ou adresse https."
+            },
+            "alt": {
+              "type": "string",
+              "description": "Description de l'image (accessibilité). Recommandé."
+            },
+            "legende": {
+              "type": "string",
+              "description": "Légende affichée sous la vignette et dans l'agrandissement."
+            }
+          }
+        }
       },
       "source": {
         "type": "string",
