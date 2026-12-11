@@ -44,7 +44,6 @@ function showMessage(titre, texte) {
 
 function informations(poteau) {
   const lignes = [
-    ['Identifiant', poteau.id],
     ['Secteur', poteau.secteur],
     ['État', poteau.etat],
     ['Relevé le', formatDate(poteau.date_releve)],

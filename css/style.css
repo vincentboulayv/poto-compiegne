@@ -281,14 +281,15 @@ img { max-width: 100%; }
 .card-meta { margin: 0; font-size: .9rem; color: var(--gris); }
 
 /* ---------- 5. Page poteau ---------- */
-.page { padding: 1.5rem 0 3rem; }
+.page { width: min(1280px, 100% - 2rem); padding: 1.5rem 0 3rem; }
 .page h1 { margin: 0 0 .25rem; color: var(--vert-fonce); }
 .page .lead { margin: 0 0 1.25rem; color: var(--gris); font-size: 1.1rem; }
 .breadcrumb { margin-bottom: .75rem; font-size: .9rem; color: var(--gris); }
 
 .poteau-grid {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  /* Colonne des photos large, colonne des informations plus étroite */
+  grid-template-columns: minmax(0, 2.4fr) minmax(260px, 1fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -305,7 +306,9 @@ img { max-width: 100%; }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  /* Grandes vignettes : de 280 à 420 px de large, alignées à gauche */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 420px));
+  justify-content: start;
   gap: .75rem;
   margin: 0;
   padding: 0;
@@ -323,7 +326,8 @@ img { max-width: 100%; }
   border-radius: 8px;
   cursor: zoom-in;
 }
-.thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .2s; }
+/* Format portrait : un poteau est haut, on en voit ainsi davantage */
+.thumb img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .2s; }
 .thumb:hover img { transform: scale(1.04); }
 
 .lightbox {
