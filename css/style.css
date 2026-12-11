@@ -199,6 +199,17 @@ img { max-width: 100%; }
 }
 .apercu .close:hover { background: var(--creme); }
 
+/* Icône de poteau sur les cartes (voir js/components/icone.js) */
+.poteau-icon { background: none; border: 0; }
+.poteau-icon svg {
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
+  /* Taille selon le zoom (--icone-echelle, voir icone.js), ancrée au pied du poteau */
+  transform: scale(var(--icone-echelle, 1));
+  transform-origin: 50% 100%;
+  transition: transform .15s;
+}
+
 /* ---------- 4. Accueil ---------- */
 .hero { padding: 3.5rem 0; color: #fff; background: linear-gradient(160deg, var(--vert-fonce), var(--vert)); }
 .hero h1 { margin: 0 0 .75rem; font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1.15; }
