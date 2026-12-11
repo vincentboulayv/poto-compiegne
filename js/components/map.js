@@ -1,7 +1,7 @@
 // Cartes Leaflet. Leaflet est chargé par les pages carte.html et poteau.html (variable globale `L`).
 
 import { hasCoords } from '../data.js';
-import { poteauIcon } from './icone.js';
+import { poteauIcon, suivreZoom } from './icone.js';
 
 function addTiles(map, config) {
   L.tileLayer(config.tiles.url, {
@@ -14,6 +14,7 @@ function addTiles(map, config) {
 export function createMap(elementId, config) {
   const map = L.map(elementId).setView(config.centre, config.zoom);
   addTiles(map, config);
+  suivreZoom(map);
 
   const layer = L.layerGroup().addTo(map);
   const markers = new Map(); // id → marqueur
@@ -53,6 +54,7 @@ export function createLocationMap(elementId, config, poteau) {
   // Pas de zoom à la molette : sur une page qui défile, il gênerait la lecture.
   const map = L.map(elementId, { scrollWheelZoom: false }).setView(point, 16);
   addTiles(map, config);
+  suivreZoom(map);
   L.marker(point, { title: poteau.nom || poteau.id, icon: poteauIcon() }).addTo(map);
   return map;
 }

@@ -13,6 +13,26 @@ const SVG = `
   </g>
 </svg>`;
 
+// Taille de l'icône selon le zoom : 40 % au zoom 11 (vue d'ensemble), 100 % à partir du zoom 16.
+// Réglable ici : ZOOM_MIN / ZOOM_MAX et les échelles correspondantes.
+const ZOOM_MIN = 11;
+const ZOOM_MAX = 16;
+const ECHELLE_MIN = 0.4;
+
+export function echelleIcone(zoom) {
+  const t = Math.min(1, Math.max(0, (zoom - ZOOM_MIN) / (ZOOM_MAX - ZOOM_MIN)));
+  return ECHELLE_MIN + t * (1 - ECHELLE_MIN);
+}
+
+// Ajuste la taille des icônes de la carte à chaque changement de zoom.
+// L'échelle est écrite dans une variable CSS (--icone-echelle) lue par style.css : pas besoin
+// de recréer les marqueurs, et le pied du poteau reste exactement sur sa position.
+export function suivreZoom(map) {
+  const appliquer = () => map.getContainer().style.setProperty('--icone-echelle', echelleIcone(map.getZoom()));
+  map.on('zoomend', appliquer);
+  appliquer();
+}
+
 // Pointe de l'icône (pied du poteau) = position exacte du poteau sur la carte.
 export function poteauIcon() {
   return L.divIcon({
