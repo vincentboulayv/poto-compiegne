@@ -1,10 +1,24 @@
 // Accès aux données : chargement, recherche, tirage au sort. Aucune manipulation du DOM ici.
 
+// Décode le fichier JSON en UTF-8 (le BOM éventuel est ignoré). Si le fichier n'est pas en UTF-8
+// (typiquement enregistré en « ANSI » / Windows-1252 par un éditeur), on le relit en Windows-1252
+// pour que les accents s'affichent quand même correctement. `npm run validate` signale alors
+// le problème pour que le fichier soit réenregistré en UTF-8.
+function decoderTexte(buffer) {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+  } catch {
+    console.warn('data/poteaux.json n\'est pas en UTF-8 : lecture en Windows-1252. Réenregistrez-le en UTF-8.');
+    return new TextDecoder('windows-1252').decode(buffer);
+  }
+}
+
 export async function loadPoteaux(url) {
   const response = await fetch(url, { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Chargement impossible (${response.status})`);
 
-  const data = await response.json();
+  // On lit les octets nous-mêmes : le résultat ne dépend plus de l'encodage annoncé par le serveur.
+  const data = JSON.parse(decoderTexte(await response.arrayBuffer()));
   if (!Array.isArray(data)) throw new Error('Le fichier de données doit contenir un tableau.');
   return data;
 }

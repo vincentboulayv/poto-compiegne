@@ -12,9 +12,36 @@ const file = path.join(root, CONFIG.dataUrl);
 const errors = [];
 const warnings = [];
 
+let raw;
+try {
+  raw = await readFile(file);
+} catch (error) {
+  console.error(`✗ Lecture impossible de ${CONFIG.dataUrl} : ${error.message}`);
+  process.exit(1);
+}
+
+// Encodage : le fichier doit être en UTF-8 (sinon les accents s'affichent mal : « Ã© » au lieu de « é »).
+let text;
+try {
+  text = new TextDecoder('utf-8', { fatal: true }).decode(raw); // le BOM éventuel est retiré ici
+} catch {
+  console.error(
+    `✗ ${CONFIG.dataUrl} n'est pas encodé en UTF-8 (probablement « ANSI » / Windows-1252).\n` +
+      '  Rouvrez-le dans votre éditeur et réenregistrez-le en UTF-8 (VS Code : barre d\'état > encodage > « Enregistrer avec l\'encodage » > UTF-8).',
+  );
+  process.exit(1);
+}
+if (raw[0] === 0xef && raw[1] === 0xbb && raw[2] === 0xbf) {
+  warnings.push('fichier enregistré avec un BOM UTF-8 : accepté, mais mieux vaut « UTF-8 » sans BOM.');
+}
+// Accents déjà abîmés dans le texte (fichier UTF-8 relu puis réenregistré comme du Windows-1252).
+if (/Ã[\u0080-¿]|â€|Â[ -¿]/.test(text)) {
+  warnings.push('caractères abîmés détectés (« Ã© », « â€™ »…) : des accents ont été mal enregistrés, à corriger dans le fichier.');
+}
+
 let data;
 try {
-  data = JSON.parse(await readFile(file, 'utf8'));
+  data = JSON.parse(text);
 } catch (error) {
   console.error(`✗ Lecture impossible de ${CONFIG.dataUrl} : ${error.message}`);
   process.exit(1);

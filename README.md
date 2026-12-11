@@ -84,6 +84,13 @@ Seul `id` est obligatoire. Un poteau sans coordonnées apparaît dans la liste m
 Pour chaque image, `src` est obligatoire ; `alt` (description) est fortement conseillé pour l'accessibilité ;
 `legende` est facultative.
 
+## Accents et encodage
+
+Tous les fichiers (surtout `data/poteaux.json`) doivent être enregistrés en **UTF-8**. Le fichier `.editorconfig`
+le demande aux éditeurs compatibles. Si le JSON est enregistré en « ANSI » (Windows-1252), le site affiche quand même
+les accents correctement, mais `npm run validate` signale le problème : réenregistrez alors le fichier en UTF-8
+(VS Code : barre d'état en bas > encodage > « Enregistrer avec l'encodage » > UTF-8).
+
 ## Architecture
 
 Voir [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
