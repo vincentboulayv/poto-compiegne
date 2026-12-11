@@ -35,5 +35,262 @@
         "legende": "Le long de la route D130"
       }
     ]
+  },
+  {
+    "id": "antoine-carrefour",
+    "nom": "Carrefour d'Antoine",
+    "latitude": 49.390897,
+    "longitude": 2.851891,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/antoine-1.jpg",
+        "alt": "antoine-carrefour-1"
+      },
+      {
+        "src": "data/photos/antoine-2.jpg",
+        "alt": "antoine-carrefour-2"
+      },
+      {
+        "src": "data/photos/antoine-3.jpg",
+        "alt": "antoine-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "antoinette-carrefour",
+    "nom": "Carrefour d'Antoinette",
+    "latitude": 49.344250,
+    "longitude": 2.844408,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/antoinette-1.jpg",
+        "alt": "antoinette-carrefour-1"
+      },
+      {
+        "src": "data/photos/antoinette-2.jpg",
+        "alt": "antoinette-carrefour-2"
+      }
+    ]
+  },
+  {
+    "id": "acteon-carrefour",
+    "nom": "Carrefour d'Actéon",
+    "latitude": 49.354923,
+    "longitude": 2.842911,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/acteon-1.jpg",
+        "alt": "acteon-carrefour-1"
+      },
+      {
+        "src": "data/photos/acteon-2.jpg",
+        "alt": "acteon-carrefour-2"
+      },
+      {
+        "src": "data/photos/acteon-3.jpg",
+        "alt": "acteon-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "amelie-carrefour",
+    "nom": "Carrefour Amélie",
+    "latitude": 49.413940,
+    "longitude": 2.853978,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/amelie-1.jpg",
+        "alt": "amelie-carrefour-1"
+      },
+      {
+        "src": "data/photos/amelie-2.jpg",
+        "alt": "amelie-carrefour-2"
+      },
+      {
+        "src": "data/photos/amelie-3.jpg",
+        "alt": "amelie-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "angivillers-carrefour",
+    "nom": "Carrefour d'Angivillers",
+    "latitude": 49.325276,
+    "longitude": 2.893744,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/angivillers-1.jpg",
+        "alt": "angivillers-carrefour-1"
+      },
+      {
+        "src": "data/photos/angivillers-2.jpg",
+        "alt": "angivillers-carrefour-2"
+      },
+      {
+        "src": "data/photos/angivillers-3.jpg",
+        "alt": "angivillers-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "aquitaine-carrefour",
+    "nom": "Carrefour d'Aquitaine",
+    "latitude": 49.367932,
+    "longitude": 2.880186,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/aquitaine-1.jpg",
+        "alt": "aquitaine-carrefour-1"
+      },
+      {
+        "src": "data/photos/aquitaine-2.jpg",
+        "alt": "aquitaine-carrefour-2"
+      },
+      {
+        "src": "data/photos/aquitaine-3.jpg",
+        "alt": "aquitaine-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "atalante-carrefour",
+    "nom": "Carrefour d'Atalante",
+    "latitude": 49.372300,
+    "longitude": 2.846307,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/atalante-1.jpg",
+        "alt": "atalante-carrefour-1"
+      },
+      {
+        "src": "data/photos/atalante-2.jpg",
+        "alt": "atalante-carrefour-2"
+      },
+      {
+        "src": "data/photos/atalante-3.jpg",
+        "alt": "atalante-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "aumale-carrefour",
+    "nom": "Carrefour d'Aumale",
+    "latitude": 49.368238,
+    "longitude": 2.900852,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/aumale-1.jpg",
+        "alt": "aumale-carrefour-1"
+      },
+      {
+        "src": "data/photos/aumale-2.jpg",
+        "alt": "aumale-carrefour-2"
+      },
+      {
+        "src": "data/photos/aumale-3.jpg",
+        "alt": "aumale-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "aumont-carrefour",
+    "nom": "Carrefour d'Aumont",
+    "latitude": 49.426203,
+    "longitude": 2.881051,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/aumont-1.jpg",
+        "alt": "aumont-carrefour-1"
+      },
+      {
+        "src": "data/photos/aumont-2.jpg",
+        "alt": "aumont-carrefour-2"
+      }
+    ]
+  },
+  {
+    "id": "bellicard-carrefour",
+    "nom": "Carrefour Bellicard",
+    "latitude": 49.422800,
+    "longitude": 2.852368,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/bellicard-1.jpg",
+        "alt": "bellicard-carrefour-1"
+      },
+      {
+        "src": "data/photos/bellicard-2.jpg",
+        "alt": "bellicard-carrefour-2"
+      }
+    ]
+  },
+  {
+    "id": "bertin-carrefour",
+    "nom": "Carrefour Bertin",
+    "latitude": 49.364269,
+    "longitude": 2.898277,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/bertin-1.jpg",
+        "alt": "bertin-carrefour-1"
+      },
+      {
+        "src": "data/photos/bertin-2.jpg",
+        "alt": "bertin-carrefour-2"
+      }
+    ]
+  },
+  {
+    "id": "callisto-carrefour",
+    "nom": "Carrefour de Callisto",
+    "latitude": 49.327049,
+    "longitude": 2.858436,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/callisto-1.jpg",
+        "alt": "callisto-carrefour-1"
+      },
+      {
+        "src": "data/photos/callisto-2.jpg",
+        "alt": "callisto-carrefour-2"
+      },
+      {
+        "src": "data/photos/callisto-3.jpg",
+        "alt": "callisto-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "eloise-carrefour",
+    "nom": "Carrefour d'Éloïse",
+    "latitude": 49.335528,
+    "longitude": 2.881696,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/eloise-1.jpg",
+        "alt": "eloise-carrefour-1"
+      },
+      {
+        "src": "data/photos/eloise-2.jpg",
+        "alt": "eloise-carrefour-2"
+      },
+      {
+        "src": "data/photos/eloise-3.jpg",
+        "alt": "eloise-carrefour-3"
+      }
+    ]
   }
 ]
