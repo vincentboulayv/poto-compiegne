@@ -277,6 +277,48 @@
     ]
   },
   {
+    "id": "aigle-carrefour",
+    "nom": "Carrefour de l'Aigle",
+    "latitude": 49.365642,
+    "longitude": 2.917407,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/aigle-1.jpg",
+        "alt": "aigle-carrefour-1"
+      },
+      {
+        "src": "data/photos/aigle-2.jpg",
+        "alt": "aigle-carrefour-2"
+      },
+      {
+        "src": "data/photos/aigle-3.jpg",
+        "alt": "aigle-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "aurore-carrefour",
+    "nom": "Carrefour de l'Aurore",
+    "latitude": 49.390181,
+    "longitude": 2.910808,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/aurore-1.jpg",
+        "alt": "aurore-carrefour-1"
+      },
+      {
+        "src": "data/photos/aurore-2.jpg",
+        "alt": "aurore-carrefour-2"
+      },
+      {
+        "src": "data/photos/aurore-3.jpg",
+        "alt": "aurore-carrefour-3"
+      }
+    ]
+  },
+  {
     "id": "bellicard-carrefour",
     "nom": "Carrefour Bellicard",
     "latitude": 49.422800,
@@ -513,6 +555,48 @@
     ]
   },
   {
+    "id": "courcelles-carrefour",
+    "nom": "Carrefour de Courcelles",
+    "latitude": 49.403217,
+    "longitude": 2.932405,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/courcelles-1.jpg",
+        "alt": "courcelles-carrefour-1"
+      },
+      {
+        "src": "data/photos/courcelles-2.jpg",
+        "alt": "courcelles-carrefour-2"
+      },
+      {
+        "src": "data/photos/courcelles-3.jpg",
+        "alt": "courcelles-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "diane-carrefour",
+    "nom": "Carrefour de Diane",
+    "latitude": 49.331625,
+    "longitude": 2.879781,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/diane-1.jpg",
+        "alt": "diane-carrefour-1"
+      },
+      {
+        "src": "data/photos/diane-2.jpg",
+        "alt": "diane-carrefour-2"
+      },
+      {
+        "src": "data/photos/diane-3.jpg",
+        "alt": "diane-carrefour-3"
+      }
+    ]
+  },
+  {
     "id": "eloise-carrefour",
     "nom": "Carrefour d'Éloïse",
     "latitude": 49.335528,
@@ -534,6 +618,191 @@
     ]
   },
   {
+    "id": "ecureuil-carrefour",
+    "nom": "Carrefour de l'Écureuil",
+    "latitude": 49.364468,
+    "longitude": 2.893090,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/ecureuil-1.jpg",
+        "alt": "ecureuil-carrefour-1"
+      },
+      {
+        "src": "data/photos/ecureuil-2.jpg",
+        "alt": "ecureuil-carrefour-2"
+      },
+      {
+        "src": "data/photos/ecureuil-3.jpg",
+        "alt": "ecureuil-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "embrassade-carrefour",
+    "nom": "Carrefour de l'Embrassade",
+    "latitude": 49.367102,
+    "longitude": 2.822199,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/embrassade-1.jpg",
+        "alt": "embrassade-carrefour-1"
+      },
+      {
+        "src": "data/photos/embrassade-2.jpg",
+        "alt": "embrassade-carrefour-2"
+      },
+      {
+        "src": "data/photos/embrassade-3.jpg",
+        "alt": "embrassade-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "epinette-carrefour",
+    "nom": "Carrefour de l'Épinette",
+    "latitude": 49.396040,
+    "longitude": 2.882870,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/epinette-1.jpg",
+        "alt": "epinette-carrefour-1"
+      },
+      {
+        "src": "data/photos/epinette-2.jpg",
+        "alt": "epinette-carrefour-2"
+      },
+      {
+        "src": "data/photos/epinette-3.jpg",
+        "alt": "epinette-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "ermite-carrefour",
+    "nom": "Carrefour de l'Ermite",
+    "latitude": 49.335575,
+    "longitude": 2.865372,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/ermite-1.jpg",
+        "alt": "ermite-carrefour-1"
+      },
+      {
+        "src": "data/photos/ermite-2.jpg",
+        "alt": "ermite-carrefour-2"
+      },
+      {
+        "src": "data/photos/ermite-3.jpg",
+        "alt": "ermite-carrefour-3"
+      },
+      {
+        "src": "data/photos/ermite-4.jpg",
+        "alt": "ermite-carrefour-4"
+      }
+    ]
+  },
+  {
+    "id": "etang-de-letot-carrefour",
+    "nom": "Carrefour de l'Étang de l'Étot",
+    "latitude": 49.385502,
+    "longitude": 2.957270,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/etang-de-letot-1.jpg",
+        "alt": "etang-de-letot-carrefour-1"
+      },
+      {
+        "src": "data/photos/etang-de-letot-2.jpg",
+        "alt": "etang-de-letot-carrefour-2"
+      },
+      {
+        "src": "data/photos/etang-de-letot-3.jpg",
+        "alt": "etang-de-letot-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "etang-de-saint-jean-carrefour",
+    "nom": "Carrefour de l'Étang de Saint-Jean",
+    "latitude": 49.345128,
+    "longitude": 2.886722,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/etang-de-saint-jean-1.jpg",
+        "alt": "etang-de-saint-jean-carrefour-1"
+      },
+      {
+        "src": "data/photos/etang-de-saint-jean-2.jpg",
+        "alt": "etang-de-saint-jean-carrefour-2"
+      }
+    ]
+  },
+  {
+    "id": "etoile-de-la-reine-carrefour",
+    "nom": "Carrefour de l'Étoile de la Reine",
+    "latitude": 49.322020,
+    "longitude": 2.875156,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/etoile-de-la-reine-1.jpg",
+        "alt": "etoile-de-la-reine-carrefour-1"
+      },
+      {
+        "src": "data/photos/etoile-de-la-reine-2.jpg",
+        "alt": "etoile-de-la-reine-carrefour-2"
+      },
+      {
+        "src": "data/photos/etoile-de-la-reine-3.jpg",
+        "alt": "etoile-de-la-reine-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "flore-carrefour",
+    "nom": "Carrefour de Flore",
+    "latitude": 49.360367,
+    "longitude": 2.872463,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/flore-1.jpg",
+        "alt": "flore-carrefour-1"
+      },
+      {
+        "src": "data/photos/flore-2.jpg",
+        "alt": "flore-carrefour-2"
+      }
+    ]
+  },
+  {
+    "id": "gilocourt-carrefour",
+    "nom": "Carrefour de Gilocourt",
+    "latitude": 49.324353,
+    "longitude": 2.888696,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/gilocourt-1.jpg",
+        "alt": "gilocourt-carrefour-1"
+      },
+      {
+        "src": "data/photos/gilocourt-2.jpg",
+        "alt": "gilocourt-carrefour-2"
+      },
+      {
+        "src": "data/photos/gilocourt-3.jpg",
+        "alt": "gilocourt-carrefour-3"
+      }
+    ]
+  },
+  {
     "id": "humieres-carrefour",
     "nom": "Carrefour d'Humières",
     "latitude": 49.376695,
@@ -551,6 +820,48 @@
       {
         "src": "data/photos/humieres-3.jpg",
         "alt": "humieres-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "joinville-carrefour",
+    "nom": "Carrefour de Joinville",
+    "latitude": 49.354196,
+    "longitude": 2.818385,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/joinville-1.jpg",
+        "alt": "joinville-carrefour-1"
+      },
+      {
+        "src": "data/photos/joinville-2.jpg",
+        "alt": "joinville-carrefour-2"
+      },
+      {
+        "src": "data/photos/joinville-3.jpg",
+        "alt": "joinville-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "jupiter-carrefour",
+    "nom": "Carrefour de Jupiter",
+    "latitude": 49.367476,
+    "longitude": 2.850137,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/jupiter-1.jpg",
+        "alt": "jupiter-carrefour-1"
+      },
+      {
+        "src": "data/photos/jupiter-2.jpg",
+        "alt": "jupiter-carrefour-2"
+      },
+      {
+        "src": "data/photos/jupiter-3.jpg",
+        "alt": "jupiter-carrefour-3"
       }
     ]
   },
