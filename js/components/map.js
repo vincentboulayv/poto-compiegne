@@ -1,6 +1,7 @@
 // Cartes Leaflet. Leaflet est chargé par les pages carte.html et poteau.html (variable globale `L`).
 
 import { hasCoords } from '../data.js';
+import { poteauIcon } from './icone.js';
 
 function addTiles(map, config) {
   L.tileLayer(config.tiles.url, {
@@ -26,7 +27,7 @@ export function createMap(elementId, config) {
 
       for (const p of poteaux) {
         if (!hasCoords(p)) continue;
-        const marker = L.marker([p.latitude, p.longitude], { title: p.nom || p.id });
+        const marker = L.marker([p.latitude, p.longitude], { title: p.nom || p.id, icon: poteauIcon() });
         marker.on('click', () => onSelect(p.id));
         marker.addTo(layer);
         markers.set(p.id, marker);
@@ -52,6 +53,6 @@ export function createLocationMap(elementId, config, poteau) {
   // Pas de zoom à la molette : sur une page qui défile, il gênerait la lecture.
   const map = L.map(elementId, { scrollWheelZoom: false }).setView(point, 16);
   addTiles(map, config);
-  L.marker(point, { title: poteau.nom || poteau.id }).addTo(map);
+  L.marker(point, { title: poteau.nom || poteau.id, icon: poteauIcon() }).addTo(map);
   return map;
 }
