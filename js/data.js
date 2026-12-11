@@ -56,11 +56,19 @@ function normalize(text) {
   return String(text).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
 }
 
-export function filterPoteaux(poteaux, { query = '' } = {}) {
+// Secteurs présents dans les données (sans doublon, triés par ordre alphabétique).
+export function secteursConnus(poteaux) {
+  const secteurs = poteaux.map((p) => (typeof p.secteur === 'string' ? p.secteur.trim() : '')).filter(Boolean);
+  return [...new Set(secteurs)].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true }));
+}
+
+// `secteur` : valeur exacte à retenir ('' = tous les secteurs).
+export function filterPoteaux(poteaux, { query = '', secteur = '' } = {}) {
   const q = normalize(query.trim());
 
   return poteaux
     .filter((p) => {
+      if (secteur && (p.secteur || '').trim() !== secteur) return false;
       if (!q) return true;
       const haystack = [p.id, p.nom, p.secteur, p.description].filter(Boolean).join(' ');
       return normalize(haystack).includes(q);

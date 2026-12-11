@@ -120,9 +120,12 @@ img { max-width: 100%; }
   border-right: 1px solid var(--bord);
 }
 
-.filters { padding: .75rem; border-bottom: 1px solid var(--bord); }
-.filters input {
+.filters { display: flex; flex-direction: column; gap: .5rem; padding: .75rem; border-bottom: 1px solid var(--bord); }
+.filters input,
+.filters select {
   width: 100%;
+  color: inherit;
+  background: #fff;
   padding: .5rem .65rem;
   font: inherit;
   border: 1px solid var(--bord);

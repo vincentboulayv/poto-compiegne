@@ -2,7 +2,8 @@
 // L'état de la page tient dans l'objet `state` ci-dessous.
 
 import { CONFIG } from '../config.js';
-import { loadPoteaux, filterPoteaux } from '../data.js';
+import { loadPoteaux, filterPoteaux, secteursConnus } from '../data.js';
+import { h } from '../dom.js';
 import { renderLayout } from '../components/layout.js';
 import { createMap } from '../components/map.js';
 import { renderList } from '../components/list.js';
@@ -13,6 +14,7 @@ renderLayout({ page: 'carte' });
 const els = {
   count: document.getElementById('count'),
   search: document.getElementById('search'),
+  secteur: document.getElementById('filter-secteur'),
   list: document.getElementById('list'),
   empty: document.getElementById('empty'),
   apercu: document.getElementById('apercu'),
@@ -21,6 +23,7 @@ const els = {
 const state = {
   all: [],          // tous les poteaux du fichier JSON
   query: '',        // texte de recherche
+  secteur: '',      // secteur choisi ('' = tous)
   selectedId: null, // poteau dont l'aperçu est ouvert
 };
 
@@ -29,7 +32,7 @@ let carte;
 // ---------- Rendu ----------
 
 function visiblePoteaux() {
-  return filterPoteaux(state.all, { query: state.query });
+  return filterPoteaux(state.all, { query: state.query, secteur: state.secteur });
 }
 
 function refresh() {
@@ -93,7 +96,18 @@ function selectFromHash() {
 
 // ---------- Démarrage ----------
 
+// Remplit la liste déroulante avec les secteurs connus ; elle reste cachée s'il n'y en a aucun.
+function fillSecteurs() {
+  const secteurs = secteursConnus(state.all);
+  els.secteur.append(...secteurs.map((secteur) => h('option', { value: secteur }, secteur)));
+  els.secteur.hidden = secteurs.length === 0;
+}
+
 function bindEvents() {
+  els.secteur.addEventListener('change', () => {
+    state.secteur = els.secteur.value;
+    refresh();
+  });
   els.search.addEventListener('input', () => {
     state.query = els.search.value;
     refresh();
@@ -112,6 +126,7 @@ async function init() {
     return;
   }
 
+  fillSecteurs();
   bindEvents();
   refresh();
   carte.fitAll();
