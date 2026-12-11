@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "imperatrice-carrefour",
+    "nom": "Carrefour de l'imperatrice",
+    "latitude": 49.456842,
+    "longitude": 2.840326,
+    "secteur": "Gannelon",
+    "images": [
+      {
+        "src": "data/photos/imperatrice-1-2025.jpg",
+        "alt": "imperatrice-carrefour-1",
+        "legende": "En hiver"
+      }
+    ]
+  },
+  {
+    "id": "adelaide-carrefour",
+    "nom": "Carrefour de l'Adelaide",
+    "latitude": 49.403015,
+    "longitude": 2.873116,
+    "secteur": "Compiegne",
+    "images": [
+      {
+        "src": "data/photos/adelaide-1.jpg",
+        "alt": "adelaide-carrefour-1"
+      },
+      {
+        "src": "data/photos/adelaide-2.jpg",
+        "alt": "adelaide-carrefour-2"
+      },
+      {
+        "src": "data/photos/adelaide-3.jpg",
+        "alt": "adelaide-carrefour-3",
+        "legende": "Le long de la route D130"
+      }
+    ]
+  }
+]
