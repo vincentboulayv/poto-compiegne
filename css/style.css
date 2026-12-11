@@ -293,8 +293,6 @@ img { max-width: 100%; }
 .section { padding: 2.5rem 0; }
 .section-alt { background: var(--brume); border-block: 1px solid #d3dfc5; }
 .section h2 { margin: 0 0 .75rem; font-size: 1.6rem; color: var(--sapin); }
-.intro { max-width: 44rem; margin: 0 0 1.5rem; }
-
 /* Petite feuille devant les titres de section */
 .section h2::before,
 .bloc h2::before {
@@ -306,25 +304,6 @@ img { max-width: 100%; }
   vertical-align: -.1em;
   background: var(--img-feuille) center / contain no-repeat;
 }
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.features li {
-  padding: 1rem 1.2rem 1.1rem;
-  background: var(--blanc);
-  border: 1px solid var(--bord);
-  border-top: 4px solid var(--mousse);
-  border-radius: var(--feuille);
-  box-shadow: 0 2px 6px rgba(74, 50, 32, .08);
-}
-.features h3 { margin: 0 0 .25rem; font-size: 1.1rem; color: var(--sapin); }
-.features p { margin: 0; }
 
 .carousel-track {
   position: relative; /* offsetLeft des diapositives calculé par rapport à la piste */
