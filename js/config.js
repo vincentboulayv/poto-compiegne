@@ -13,7 +13,7 @@ export const CONFIG = {
 
   // Rectangle englobant la forêt (large). Sert uniquement à repérer les coordonnées
   // aberrantes lors de la validation (simple avertissement).
-  limites: { sud: 49.25, nord: 49.45, ouest: 2.70, est: 3.10 },
+  limites: { sud: 49.25, nord: 49.50, ouest: 2.70, est: 3.10 },
 
   tiles: {
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
