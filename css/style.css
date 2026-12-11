@@ -385,16 +385,16 @@ img { max-width: 100%; }
 
 .location-map { height: 300px; margin-bottom: .75rem; border-radius: var(--feuille-petite); }
 
+/* Photos de formats variés (portrait, paysage) : colonnes de ~340 px de large, chaque photo garde
+   son format et s'affiche en entier, sans recadrage. Le nombre de colonnes s'adapte à la place. */
 .gallery {
-  display: grid;
-  /* Grandes vignettes : de 280 à 420 px de large, alignées à gauche */
-  grid-template-columns: repeat(auto-fit, minmax(280px, 420px));
-  justify-content: start;
-  gap: .9rem;
+  column-width: 340px;
+  column-gap: .9rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.gallery li { break-inside: avoid; margin: 0 0 .9rem; }
 .gallery-item { margin: 0; }
 .gallery figcaption { margin-top: .35rem; font-size: .85rem; font-style: italic; color: var(--gris); }
 .thumb {
@@ -408,8 +408,17 @@ img { max-width: 100%; }
   box-shadow: 0 2px 8px rgba(74, 50, 32, .28);
   cursor: zoom-in;
 }
-/* Format portrait : un poteau est haut, on en voit ainsi davantage */
-.thumb img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .2s; }
+/* Pas de recadrage : la photo garde son format. Une photo très haute ou très large est limitée
+   à 75 % de la hauteur de l'écran et s'affiche alors entière dans son cadre (contain). */
+.thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+  background: var(--brume);
+  transition: transform .2s;
+}
 .thumb:hover img { transform: scale(1.04); }
 
 .lightbox {
@@ -423,7 +432,7 @@ img { max-width: 100%; }
 .lightbox::backdrop { background: rgba(20, 28, 18, .9); }
 .lightbox[open] { display: flex; align-items: center; justify-content: center; }
 .lightbox-figure { margin: 0; text-align: center; }
-.lightbox-image { max-width: min(92vw, 1200px); max-height: 80vh; object-fit: contain; border-radius: 4px; }
+.lightbox-image { max-width: min(94vw, 1400px); max-height: 85vh; object-fit: contain; border-radius: 4px; }
 .lightbox-caption { margin: .6rem 0 0; font-size: .95rem; }
 .lightbox-close, .lightbox-nav {
   position: absolute;
