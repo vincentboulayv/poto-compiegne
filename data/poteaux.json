@@ -1,10 +1,11 @@
 [
   {
     "id": "imperatrice-carrefour",
-    "nom": "Carrefour de l'impératrice",
+    "nom": "Carrefour de l'Impératrice",
     "latitude": 49.456842,
     "longitude": 2.840326,
     "secteur": "Mont Ganelon",
+    "description": "Seul poteau de ce type situé dans le Mont Ganelon, il se trouve sur ces hauteurs.",
     "images": [
       {
         "src": "data/photos/imperatrice-1-2025.jpg",
