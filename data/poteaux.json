@@ -138,6 +138,65 @@
     ]
   },
   {
+    "id": "acaste-carrefour",
+    "nom": "Carrefour d'Acaste",
+    "latitude": 49.317915,
+    "longitude": 2.853286,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/acaste-1.jpg",
+        "alt": "acaste-carrefour-1"
+      },
+      {
+        "src": "data/photos/acaste-2.jpg",
+        "alt": "acaste-carrefour-2"
+      }
+    ]
+  },
+  {
+    "id": "adonis-carrefour",
+    "nom": "Carrefour d'Adonis",
+    "latitude": 49.355971,
+    "longitude": 2.887071,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/adonis-1.jpg",
+        "alt": "adonis-carrefour-1"
+      },
+      {
+        "src": "data/photos/adonis-2.jpg",
+        "alt": "adonis-carrefour-2"
+      },
+      {
+        "src": "data/photos/adonis-3.jpg",
+        "alt": "adonis-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "apollon-carrefour",
+    "nom": "Carrefour d'Apollon",
+    "latitude": 49.352931,
+    "longitude": 2.875956,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/apollon-1.jpg",
+        "alt": "apollon-carrefour-1"
+      },
+      {
+        "src": "data/photos/apollon-2.jpg",
+        "alt": "apollon-carrefour-2"
+      },
+      {
+        "src": "data/photos/apollon-3.jpg",
+        "alt": "apollon-carrefour-3"
+      }
+    ]
+  },
+  {
     "id": "aquitaine-carrefour",
     "nom": "Carrefour d'Aquitaine",
     "latitude": 49.367932,
@@ -252,6 +311,128 @@
     ]
   },
   {
+    "id": "beauval-carrefour",
+    "nom": "Carrefour de Beauval",
+    "latitude": 49.359025,
+    "longitude": 2.894704,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/beauval-1.jpg",
+        "alt": "beauval-carrefour-1"
+      },
+      {
+        "src": "data/photos/beauval-2.jpg",
+        "alt": "beauval-carrefour-2"
+      },
+      {
+        "src": "data/photos/beauval-3.jpg",
+        "alt": "beauval-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "bourbon-carrefour",
+    "nom": "Carrefour de Bourbon",
+    "latitude": 49.340871,
+    "longitude": 2.884260,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/bourbon-1.jpg",
+        "alt": "bourbon-carrefour-1"
+      },
+      {
+        "src": "data/photos/bourbon-2.jpg",
+        "alt": "bourbon-carrefour-2"
+      },
+      {
+        "src": "data/photos/bourbon-3.jpg",
+        "alt": "bourbon-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "bourdelotte-carrefour",
+    "nom": "Carrefour de la Bourdelotte",
+    "latitude": 49.402512,
+    "longitude": 2.904838,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/bourdelotte-1.jpg",
+        "alt": "bourdelotte-carrefour-1"
+      },
+      {
+        "src": "data/photos/bourdelotte-2.jpg",
+        "alt": "bourdelotte-carrefour-2"
+      },
+      {
+        "src": "data/photos/bourdelotte-3.jpg",
+        "alt": "bourdelotte-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "bourgogne-carrefour",
+    "nom": "Carrefour de Bourgogne",
+    "latitude": 49.358550,
+    "longitude": 2.855501,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/bourgogne-1.jpg",
+        "alt": "bourgogne-carrefour-1"
+      },
+      {
+        "src": "data/photos/bourgogne-2.jpg",
+        "alt": "bourgogne-carrefour-2"
+      }
+    ]
+  },
+  {
+    "id": "bray-carrefour",
+    "nom": "Carrefour de Bray",
+    "latitude": 49.371294,
+    "longitude": 2.834902,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/bray-1.jpg",
+        "alt": "bray-carrefour-1"
+      },
+      {
+        "src": "data/photos/bray-2.jpg",
+        "alt": "bray-carrefour-2"
+      },
+      {
+        "src": "data/photos/bray-3.jpg",
+        "alt": "bray-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "bretagne-carrefour",
+    "nom": "Carrefour de Bretagne",
+    "latitude": 49.385554,
+    "longitude": 2.826533,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/bretagne-1.jpg",
+        "alt": "bretagne-carrefour-1"
+      },
+      {
+        "src": "data/photos/bretagne-2.jpg",
+        "alt": "bretagne-carrefour-2"
+      },
+      {
+        "src": "data/photos/bretagne-3.jpg",
+        "alt": "bretagne-carrefour-3"
+      }
+    ]
+  },
+  {
     "id": "callisto-carrefour",
     "nom": "Carrefour de Callisto",
     "latitude": 49.327049,
@@ -273,6 +454,65 @@
     ]
   },
   {
+    "id": "cerbere-carrefour",
+    "nom": "Carrefour du Cerbère",
+    "latitude": 49.414107,
+    "longitude": 2.917128,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/cerbere-1.jpg",
+        "alt": "cerbere-carrefour-1"
+      },
+      {
+        "src": "data/photos/cerbere-2.jpg",
+        "alt": "cerbere-carrefour-2"
+      }
+    ]
+  },
+  {
+    "id": "champlieu-carrefour",
+    "nom": "Carrefour de Champlieu",
+    "latitude": 49.325433,
+    "longitude": 2.847444,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/champlieu-1.jpg",
+        "alt": "champlieu-carrefour-1"
+      },
+      {
+        "src": "data/photos/champlieu-2.jpg",
+        "alt": "champlieu-carrefour-2"
+      },
+      {
+        "src": "data/photos/champlieu-3.jpg",
+        "alt": "champlieu-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "chezelles-carrefour",
+    "nom": "Carrefour de Chézelles",
+    "latitude": 49.347270,
+    "longitude": 2.873847,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/chezelles-1.jpg",
+        "alt": "chezelles-carrefour-1"
+      },
+      {
+        "src": "data/photos/chezelles-2.jpg",
+        "alt": "chezelles-carrefour-2"
+      },
+      {
+        "src": "data/photos/chezelles-3.jpg",
+        "alt": "chezelles-carrefour-3"
+      }
+    ]
+  },
+  {
     "id": "eloise-carrefour",
     "nom": "Carrefour d'Éloïse",
     "latitude": 49.335528,
@@ -290,6 +530,69 @@
       {
         "src": "data/photos/eloise-3.jpg",
         "alt": "eloise-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "humieres-carrefour",
+    "nom": "Carrefour d'Humières",
+    "latitude": 49.376695,
+    "longitude": 2.907285,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/humieres-1.jpg",
+        "alt": "humieres-carrefour-1"
+      },
+      {
+        "src": "data/photos/humieres-2.jpg",
+        "alt": "humieres-carrefour-2"
+      },
+      {
+        "src": "data/photos/humieres-3.jpg",
+        "alt": "humieres-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "orbay-carrefour",
+    "nom": "Carrefour d'Orbay",
+    "latitude": 49.346361,
+    "longitude": 2.793220,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/orbay-1.jpg",
+        "alt": "orbay-carrefour-1"
+      },
+      {
+        "src": "data/photos/orbay-2.jpg",
+        "alt": "orbay-carrefour-2"
+      },
+      {
+        "src": "data/photos/orbay-3.jpg",
+        "alt": "orbay-carrefour-3"
+      }
+    ]
+  },
+  {
+    "id": "uzes-carrefour",
+    "nom": "Carrefour d'Uzès",
+    "latitude": 49.368734,
+    "longitude": 2.921972,
+    "secteur": "Forêt de Compiègne",
+    "images": [
+      {
+        "src": "data/photos/uzes-1.jpg",
+        "alt": "uzes-carrefour-1"
+      },
+      {
+        "src": "data/photos/uzes-2.jpg",
+        "alt": "uzes-carrefour-2"
+      },
+      {
+        "src": "data/photos/uzes-3.jpg",
+        "alt": "uzes-carrefour-3"
       }
     ]
   }
